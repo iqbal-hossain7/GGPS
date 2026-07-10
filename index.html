@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গোপীগঞ্জ সরকারি প্রাথমিক বিদ্যালয়</title>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #2d3748; min-height: 100vh;
+        }
+        .banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://i.ibb.co/tdhBJbJ/FB-IMG-1780598884621-2.jpg') no-repeat center center;
+            background-size: cover; color: #fff; text-align: center; padding: 40px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        .banner h1 { font-family: 'Galada', cursive; margin: 0 0 10px 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.6); }
+        .banner p { margin: 0; font-size: 1.2rem; font-weight: 600; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+        
+        .nav-controls {
+            background: #ffffff; padding: 10px 20px; display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0;
+        }
+        .nav-btn {
+            padding: 8px 18px; font-weight: 600; color: #4a5568; text-decoration: none;
+            background: #edf2f7; border-radius: 6px; border: 1px solid #cbd5e0; cursor: pointer; transition: all 0.2s;
+        }
+        .nav-btn:hover { background: #e2e8f0; color: #1a202c; }
+        
+        .marquee-container { background: #fee2e2; border-bottom: 1px solid #fca5a5; padding: 8px 0; overflow: hidden; }
+        .notice-marquee { color: #dc2626; font-weight: 700; font-size: 1.1rem; white-space: nowrap; animation: marquee 25s linear infinite; display: inline-block; padding-left: 100%; }
+        @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
+        
+        .main-container { max-width: 1200px; margin: 20px auto; padding: 0 15px; display: flex; gap: 20px; }
+        .sidebar { width: 280px; flex-shrink: 0; }
+        .content-area { flex-grow: 1; }
+        
+        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .menu-title { font-size: 1.2rem; font-weight: 700; color: #1a202c; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #3182ce; }
+        .menu-list { list-style: none; padding: 0; margin: 0; }
+        .menu-item { margin-bottom: 8px; }
+        .menu-link {
+            display: block; padding: 12px 15px; background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+            color: #4a5568; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer;
+        }
+        .menu-link:hover, .menu-link.active { background: #3182ce; color: #fff; border-color: #3182ce; transform: translateX(4px); }
+        
+        .welcome-screen { text-align: center; padding: 40px 20px; }
+        .welcome-screen h2 { color: #2b6cb0; font-size: 1.8rem; margin-bottom: 30px; }
+        .welcome-grid { display: flex; gap: 20px; justify-content: center; }
+        .panel-card {
+            background: #fff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 30px; text-align: center;
+            cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 15px rgba(0,0,0,0.05); width: 280px;
+        }
+        .panel-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px rgba(0,0,0,0.1); border-color: #3182ce; }
+        .icon-circle { width: 70px; height: 70px; background: #ebf8ff; border-radius: 50%; line-height: 70px; font-size: 2rem; margin: 0 auto 15px; color: #3182ce; }
+        .panel-card:last-child .icon-circle { background: #f0fff4; color: #38a169; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #4a5568; }
+        .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-family: inherit; font-size: 0.95rem; }
+        .form-control:focus { outline: none; border-color: #3182ce; box-shadow: 0 0 0 3px rgba(66,153,225,0.2); }
+        
+        .btn-submit { background: #3182ce; color: white; border: none; padding: 12px 20px; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 1rem; width: 100%; }
+        .btn-submit:hover { background: #2b6cb0; }
+        
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; }
+        .data-table th, .data-table td { border: 1px solid #e2e8f0; padding: 12px; text-align: left; }
+        .data-table th { background: #f7fafc; color: #4a5568; }
+        
+        .action-btn { padding: 4px 8px; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; font-size: 0.85rem; margin-right: 4px; }
+        .btn-delete { background: #fed7d7; color: #9b2c2c; }
+        .btn-edit { background: #e0f2fe; color: #0369a1; }
+        .hidden { display: none !important; }
+        
+        /* উপস্থিতি রিপোর্টের প্রোগ্রেস বার ডিজাইন */
+        .progress-container { width: 100%; background-color: #e2e8f0; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+        .progress-bar { height: 18px; text-align: center; color: white; font-size: 0.8rem; font-weight: bold; line-height: 18px; transition: width 0.4s ease; }
+        .bg-green { background-color: #10b981; }
+        .bg-red { background-color: #ef4444; }
+        
+        .footer { background: #1a202c; color: #e2e8f0; text-align: center; padding: 20px; margin-top: 40px; font-weight: 600; font-size: 1.1rem; }
+        .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #2d3748; color: white; padding: 12px 24px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-weight: 600; display: none; z-index: 10000; }
+
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .welcome-grid { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">
+        <h1>গোপীগঞ্জ সরকারি প্রাথমিক বিদ্যালয়</h1>
+        <p>নন্দিরগাঁও, রাজাপুর, দাগনভূঞা, ফেনী।</p>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="showWelcomeScreen()">🏠 হোম (Home)</button>
+        <button class="nav-btn" onclick="goBack()">⬅️ ব্যাক (Back)</button>
+    </div>
+
+    <div class="marquee-container">
+        <div class="notice-marquee" id="topMarquee">পোর্টালে আপনাকে স্বাগতম।</div>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar hidden" id="sidebarContainer">
+            <div class="card">
+               <!-- শিক্ষক প্যানেল মেনু -->
+<div id="teacherMenu" class="hidden">
+    <div class="menu-title">👨‍🏫 শিক্ষক প্যানেল</div>
+    
+    <!-- ১. একাডেমিক এন্ট্রি -->
+    <details name="teacher-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #3182ce;">১. একাডেমিক এন্ট্রি</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('diaryEntry')">📖 ডায়েরি এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('routineEntry')">📅 ক্লাস রুটিন এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('attendanceEntry')">🎯 উপস্থিতি এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('noticeBoardPanel')">📋 নোটিস বোর্ড ম্যানেজ</a></li>
+        </ul>
+    </details>
+
+    <!-- ২. ফলাফল এন্ট্রি -->
+    <details name="teacher-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #3182ce;">২. ফলাফল এন্ট্রি</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('classTestEntry')">✏️ ক্লাসটেস্ট এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('examEntry')">📊 প্রান্তিক ফলাফল এন্ট্রি</a></li>
+        </ul>
+    </details>
+
+    <!-- ৩. শিক্ষার্থী তথ্য -->
+    <details name="teacher-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #3182ce;">৩. শিক্ষার্থীর তথ্য</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('studentEntry')">👶 শিক্ষার্থী তথ্য এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('studentView')">🔍 শিক্ষার্থী তথ্য দেখি</a></li>
+        </ul>
+    </details>
+
+    <!-- ৪. প্রশাসনিক এন্ট্রি -->
+    <details name="teacher-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #3182ce;">৪. প্রশাসনিক এন্ট্রি</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('noticeEntry')">📢 নোটিস এন্ট্রি</a></li>
+            <li><a class="menu-link" onclick="loadPage('teacherEntry')">👨‍🏫 শিক্ষক তথ্য এন্ট্রি/সংশোধন</a></li>
+            <li><a class="menu-link" onclick="loadPage('smcEntry')">🤝 এসএমসি (SMC) এন্ট্রি</a></li>
+        </ul>
+    </details>
+</div> 
+         <!-- অভিভাবক প্যানেল মেনু -->
+<div id="guardianMenu" class="hidden">
+    <div class="menu-title">👨‍👩‍👧‍👦 অভিভাবক প্যানেল</div>
+    
+    <!-- সবগুলোতে একই name="guardian-menu" ব্যবহার করায় একটি খুললে অন্যটি বন্ধ হয়ে যাবে -->
+    
+    <!-- ১. প্রশাসনিক তথ্য -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;">১. প্রশাসনিক তথ্য</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('viewTeachers')">👨‍🏫 সম্মানিত শিক্ষকমণ্ডলি</a></li>
+            <li><a class="menu-link" onclick="loadPage('viewSMC')">🤝 এসএমসি (SMC) তথ্য</a></li>
+        </ul>
+    </details>
+
+    <!-- ২. ডায়েরী (এক ক্লিকেই কাজ করবে) -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;" onclick="loadPage('viewDiary')">২. ডায়েরী</summary>
+    </details>
+
+    <!-- ৩. ক্লাস রুটিন -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;" onclick="loadPage('viewRoutine')">৩. ক্লাস রুটিন</summary>
+    </details>
+
+    <!-- ৪. নোটিসবোর্ড -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;" onclick="loadPage('viewNoticeBoard')">৪. নোটিসবোর্ড</summary>
+    </details>
+
+    <!-- ৫. ফলাফল -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;">৫. ফলাফল</summary>
+        <ul class="menu-list" style="padding: 10px;">
+            <li><a class="menu-link" onclick="loadPage('viewClassTest')">✏️ ক্লাসটেস্ট ফলাফল</a></li>
+            <li><a class="menu-link" onclick="loadPage('viewExamResult')">📊 প্রান্তিক ফলাফল</a></li>
+        </ul>
+    </details>
+
+    <!-- ৬. শিক্ষার্থীর উপস্থিতি -->
+    <details name="guardian-menu" style="margin-bottom: 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;">
+        <summary style="padding: 12px; font-weight: 700; cursor: pointer; color: #2f855a;" onclick="loadPage('viewAttendance')">৬. শিক্ষার্থীর উপস্থিতি</summary>
+    </details>
+</div>       
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div id="welcomeScreen" class="welcome-screen">
+                <h2>🏵️আসসালামু আলাইকুম🏵️</h2>
+                <div class="welcome-grid">
+                    <div class="panel-card" onclick="accessTeacherPanel()">
+                        <div class="icon-circle">👨‍🏫</div>
+                        <h3>শিক্ষক প্যানেল</h3>
+                    </div>
+                    <div class="panel-card" onclick="selectPanel('guardian')">
+                        <div class="icon-circle">👨‍👩‍👦</div>
+                        <h3>অভিভাবক প্যানেল</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contentFormContainer" class="card hidden">
+                <div id="pageContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        প্রস্তুতকারকঃ ইকবাল স্যার। মোবাইলঃ 01845127557
+    </div>
+
+    <div class="toast-msg" id="toast"> sync_status </div>
+
+    <script>
+        // এখানে আপনার সঠিক গুগল ডিপ্লয়মেন্ট স্ক্রিপ্ট URL বসাবেন
+        const scriptUrl = 'https://script.google.com/macros/s/AKfycbzMjteINJWyGOp8Iq4yEBoh2gsSOCVNTEpQANC0uA065Z-47oswfBG60ZejDDXsIFeW/exec';
+        let currentRole = '';
+        let pageHistory = [];
+        let isEditing = false;
+        let editKey = '';
+        
+        let db = JSON.parse(localStorage.getItem('ggps_offline_db')) || {
+            teachers: [],
+            students: [],
+            classtests: [],
+            exams: [],
+            diary: [],
+            notices: ["স্বাগতম"],
+            noticeboard: [],
+            smc: [],
+            routines: [],
+            attendances: []
+        };
+
+        function showToast(msg) {
+            let toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2500);
+        }
+
+        function formatMobile(num) {
+            num = num.trim();
+            if(!num.startsWith('880')) {
+                if(num.startsWith('0')) num = num.substring(1);
+                return '880' + num;
+            }
+            return num;
+        }
+
+        function calculateAge(dobString) {
+            if(!dobString) return "";
+            let dob = new Date(dobString);
+            let today = new Date();
+            if(isNaN(dob.getTime())) return "";
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                let prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            return `${years} বছর, ${months} মাস, ${days} দিন`;
+        }
+
+        function getGrade(mark) {
+            mark = parseFloat(mark);
+            if (mark >= 80) return { g: 'A+', c: '#16a34a' };
+            if (mark >= 70) return { g: 'A', c: '#2563eb' };
+            if (mark >= 60) return { g: 'A-', c: '#4f46e5' };
+            if (mark >= 50) return { g: 'B', c: '#ca8a04' };
+            if (mark >= 40) return { g: 'C', c: '#ea580c' };
+            return { g: 'F', c: '#dc2626' };
+        }
+
+        function updateFilteredStudents(classSelectId, studentSelectId) {
+            let selectedClass = document.getElementById(classSelectId).value;
+            let studentSelect = document.getElementById(studentSelectId);
+            studentSelect.innerHTML = '<option value="">শিক্ষার্থী বাছাই করুন</option>';
+            
+            let filtered = db.students.filter(s => s.cls === selectedClass);
+            filtered.forEach(s => {
+                let opt = document.createElement('option');
+                opt.value = s.id;
+                opt.innerText = `${s.name} (ID: ${s.id})`;
+                studentSelect.appendChild(opt);
+            });
+        }
+
+        async function syncWithSheets(action, sheet, data = {}, key = '', value = '', key2 = '', value2 = '') {
+            showToast('🔄 গুগলসীটে তথ্য আদান-প্রদান হচ্ছে...');
+            try {
+                let response = await fetch(scriptUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action, sheet, data, key, value, key2, value2 })
+                });
+                let result = await response.json();
+                if(result.status === "success") {
+                    showToast('✅ ক্লাউড সিঙ্ক সফল হয়েছে!');
+                    return true;
+                } else {
+                    showToast('⚠️ সিঙ্ক এরর: ' + result.message);
+                }
+            } catch (err) {
+                console.error("Sync error:", err);
+                showToast('⚠️ ক্লাউড সিঙ্ক ব্যর্থ হয়েছে। ইন্টারনেট চেক করুন।');
+            }
+            return false;
+        }
+
+        async function fetchLiveSheetData(sheetName) {
+            try {
+                let res = await fetch(`${scriptUrl}?action=read&sheet=${sheetName}&_=${new Date().getTime()}`, {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                let data = await res.json();
+                if(Array.isArray(data)) {
+                    db[sheetName] = data;
+                    localStorage.setItem('ggps_offline_db', JSON.stringify(db));
+                    if(sheetName === 'notices') updateMarquee();
+                }
+            } catch(e) { console.log("Fetch failed for " + sheetName + " (Using Cache)"); }
+        }
+
+        async function refreshAllData() {
+            await Promise.all(['teachers', 'students', 'classtests', 'exams', 'diary', 'notices', 'noticeboard', 'smc', 'routines', 'attendances'].map(fetchLiveSheetData));
+        }
+
+        function updateMarquee() {
+            if(db.notices && db.notices.length > 0) {
+                document.getElementById('topMarquee').innerText = "📢 " + db.notices.map(n => n.notice || n).join(' | 📢 ');
+            }
+        }
+
+        window.onload = function() {
+            updateMarquee();
+            refreshAllData();
+        };
+
+        async function accessTeacherPanel() {
+    let inputPin = prompt("শিক্ষক প্যানেলের গোপন পিন নম্বরটি দিন:");
+    if(!inputPin) return;
+    
+    showToast('🔑 পিন যাচাই করা হচ্ছে...');
+    try {
+        let response = await fetch(scriptUrl, {
+            method: 'POST',
+            mode: 'cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: "verifyPin", pin: inputPin.trim() })
+        });
+        let result = await response.json();
+        if(result.authorized) {
+            selectPanel('teacher');
+        } else {
+            alert("❌ ভুল পিন নম্বর! অ্যাক্সেস অস্বীকৃত।");
+        }
+    } catch (err) {
+        alert("❌ সার্ভার সংযোগে সমস্যা হয়েছে।");
+    }
+                                   }
+
+        async function selectPanel(role) {
+            currentRole = role;
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('sidebarContainer').classList.remove('hidden');
+            document.getElementById('contentFormContainer').classList.remove('hidden');
+            
+            if(role === 'teacher') {
+                document.getElementById('teacherMenu').classList.remove('hidden');
+                document.getElementById('guardianMenu').classList.add('hidden');
+                loadPage('teacherEntry');
+            } else {
+                document.getElementById('guardianMenu').classList.remove('hidden');
+                document.getElementById('teacherMenu').classList.add('hidden');
+                loadPage('viewTeachers');
+            }
+            await refreshAllData();
+        }
+
+        function showWelcomeScreen() {
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('sidebarContainer').classList.add('hidden');
+            document.getElementById('contentFormContainer').classList.add('hidden');
+            pageHistory = [];
+        }
+
+        function goBack() {
+            if(pageHistory.length > 1) { pageHistory.pop(); let prev = pageHistory.pop(); loadPage(prev); } 
+            else { showWelcomeScreen(); }
+        }
+
+        function loadPage(pageId) {
+            pageHistory.push(pageId);
+            let container = document.getElementById('pageContent');
+            let html = "";
+            isEditing = false;
+
+            if(pageId === 'teacherEntry') {
+                let list = db.teachers.map((t, i) => `<tr><td>${t.name}</td><td>${t.desig}</td><td>${t.phone}</td><td><button class="action-btn btn-edit" onclick="editTeacher('${t.phone}')">সংশোধন</button><button class="action-btn btn-delete" onclick="deleteTeacher('${t.phone}', ${i})">মুছুন</button></td></tr>`).join('');
+                html = `<h3>📝 শিক্ষক তথ্য এন্ট্রি ও সংশোধন</h3>
+                <form onsubmit="saveTeacher(event)" id="teacherForm">
+                    <div class="form-group"><label>নামঃ</label><input type="text" id="t_name" class="form-control" required></div>
+                    <div class="form-group"><label>পদবীঃ</label><input type="text" id="t_desig" class="form-control" required></div>
+                    <div class="form-group"><label>মোবাইলঃ</label><input type="text" id="t_phone" class="form-control" required></div>
+                    <button type="submit" class="btn-submit" id="t_btn">সংরক্ষণ করুন</button>
+                </form>
+                <h4 style="margin-top:20px;">শিক্ষক তালিকা</h4>
+                <table class="data-table"><thead><tr><th>নাম</th><th>পদবী</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead><tbody>${list || '<tr><td colspan="4">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+            }
+            else if(pageId === 'studentEntry') {
+                html = `<h3>👶 শিক্ষার্থী তথ্য এন্ট্রি</h3>
+                <form onsubmit="saveStudent(event)">
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="s_class" class="form-control"><option>শিশু</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                    <div class="form-group"><label>ID:</label><input type="text" id="s_id" class="form-control" required></div>
+                    <div class="form-group"><label>নামঃ</label><input type="text" id="s_name" class="form-control" required></div>
+                    <div class="form-group"><label>পিতাঃ</label><input type="text" id="s_father" class="form-control" required></div>
+                    <div class="form-group"><label>মাতাঃ</label><input type="text" id="s_mother" class="form-control" required></div>
+                    <div class="form-group"><label>জন্ম তারিখঃ</label><input type="date" id="s_dob" class="form-control" required></div>
+                    <div class="form-group"><label>জন্ম নিবন্ধনঃ</label><input type="text" id="s_nid" class="form-control" required></div>
+                    <div class="form-group"><label>মোবাইলঃ</label><input type="text" id="s_phone" class="form-control" required></div>
+                    <div class="form-group">
+                        <label>মোবাইল ব্যাংকিং অ্যাকাউন্ট টাইপঃ</label>
+                        <select id="s_mfs_type" class="form-control" required>
+                            <option value="">বাছাই করুন</option>
+                            <option value="নগদ">নগদ</option>
+                            <option value="বিকাশ">বিকাশ</option>
+                            <option value="উভয়">উভয়</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>পিতা NID:</label><input type="text" id="s_fnid" class="form-control"></div>
+                    <div class="form-group"><label>পিতার জন্মতারিখ (অটো ক্যালেন্ডার)ঃ</label><input type="date" id="s_f_dob" class="form-control"></div>
+                    <div class="form-group"><label>মাতার NID:</label><input type="text" id="s_mnid" class="form-control"></div>
+                    <div class="form-group"><label>মাতার জন্মতারিখ (অটো ক্যালেন্ডার)ঃ</label><input type="date" id="s_m_dob" class="form-control"></div>
+                    <div class="form-group"><label>গ্রামঃ</label><input type="text" id="s_village" class="form-control" required placeholder="গ্রামের নাম লিখুন"></div>
+                    <button type="submit" class="btn-submit">সংরক্ষণ করুন</button>
+                </form>`;
+            }
+            else if(pageId === 'routineEntry') {
+                let rList = (db.routines || []).map((r, i) => `<tr><td>${r.day}</td><td>${r.cls}</td><td>${r.sub}</td><td>${r.teacher}</td><td><button class="action-btn btn-delete" onclick="deleteRoutine('${r.day}','${r.cls}','${r.sub}', ${i})">মুছুন</button></td></tr>`).join('');
+                html = `<h3>📅 ক্লাস রুটিন এন্ট্রি</h3>
+                <form onsubmit="saveRoutine(event)">
+                    <div class="form-group"><label>বারঃ</label><select id="r_day" class="form-control"><option>শনিবার</option><option>রবিবার</option><option>সোমবার</option><option>মঙ্গলবার</option><option>বুধবার</option><option>বৃহস্পতিবার</option></select></div>
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="r_class" class="form-control"><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                    <div class="form-group"><label>বিষয়ঃ</label><input type="text" id="r_sub" class="form-control" required placeholder="উদা: গণিত"></div>
+                    <div class="form-group"><label>শিক্ষকঃ</label><input type="text" id="r_teacher" class="form-control" required placeholder="উদা: ইকবাল স্যার"></div>
+                    <button type="submit" class="btn-submit">রুটিন যোগ করুন</button>
+                </form>
+                <h4 style="margin-top:20px;">বিদ্যমান রুটিন তালিকা</h4>
+                <table class="data-table"><thead><tr><th>বার</th><th>শ্রেণি</th><th>বিষয়</th><th>শিক্ষক</th><th>অ্যাকশন</th></tr></thead><tbody>${rList || '<tr><td colspan="5">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+            }
+            else if(pageId === 'attendanceEntry') {
+                html = `<h3>🎯 শিক্ষার্থী উপস্থিতি এন্ট্রি</h3>
+                <form onsubmit="saveAttendance(event)">
+                    <div class="form-group"><label>মাসঃ</label><select id="att_month" class="form-control"><option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option><option>মে</option><option>জুন</option><option>জুলাই</option><option>আগস্ট</option><option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option></select></div>
+                    <div class="form-group"><label>মোট কার্যদিবসঃ</label><input type="number" id="att_total_days" class="form-control" required min="1"></div>
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="att_class" class="form-control" onchange="updateFilteredStudents('att_class', 'att_student_id')"><option value="">শ্রেণি নির্বাচন করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                    <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="att_student_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                    <div class="form-group"><label>উপস্থিতি (দিন)ঃ</label><input type="number" id="att_present" class="form-control" required min="0"></div>
+                    <button type="submit" class="btn-submit">উপস্থিতি সংরক্ষণ করুন</button>
+                </form>`;
+            }
+            else if(pageId === 'classTestEntry') {
+                html = `<h3>✏️ ক্লাসটেস্ট এন্ট্রি</h3>
+                <form onsubmit="saveClassTest(event)">
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="ct_class" class="form-control" onchange="updateFilteredStudents('ct_class', 'ct_student_id')"><option value="">শ্রেণি নির্বাচন করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                    <div class="form-group"><label>বিষয়ঃ</label><select id="ct_subject" class="form-control"><option>বাংলা</option><option>ইংরেজি</option><option>গণিত</option><option>ধর্ম</option><option>সমাজ</option><option>বিজ্ঞান</option><option>সমন্বিত</option></select></div>
+                    <div class="form-group"><label>টেস্ট নংঃ</label><select id="ct_no" class="form-control"><option value="all">সকল</option>${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div>
+                    <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="ct_student_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                    <div class="form-group"><label>প্রাপ্ত নম্বরঃ</label><input type="number" id="ct_mark" class="form-control" required></div>
+                    <button type="submit" class="btn-submit">সংরক্ষণ করুন</button>
+                </form>`;
+            }
+            else if(pageId === 'examEntry') {
+                html = `<h3>📊 প্রান্তিক ফলাফল এন্ট্রি</h3>
+                <form onsubmit="saveExam(event)">
+                    <div class="form-group"><label>প্রান্তিকঃ</label><select id="ex_term" class="form-control"><option>১ম প্রান্তিক</option><option>২য় প্রান্তিক</option><option>৩য় প্রান্তিক</option></select></div>
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="ex_class" class="form-control" onchange="updateFilteredStudents('ex_class', 'ex_student_id')"><option value="">শ্রেণি নির্বাচন করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                    <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="ex_student_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                    <div class="form-group"><label>বিষয়ঃ</label><select id="ex_subject" class="form-control"><option>বাংলা</option><option>ইংরেজি</option><option>গণিত</option><option>ধর্ম</option><option>সমাজ</option><option>বিজ্ঞান</option><option>সমন্বিত</option></select></div>
+                    <div class="form-group"><label>প্রাপ্ত নম্বরঃ</label><input type="number" id="ex_mark" class="form-control" required></div>
+                    <button type="submit" class="btn-submit">ফলাফল সংরক্ষণ করুন</button>
+                </form>`;
+            }
+            else if(pageId === 'diaryEntry') {
+                html = `<h3>📖 ডায়েরি এন্ট্রি</h3>
+                <form onsubmit="saveDiary(event)">
+                    <div class="form-group"><label>শ্রেণিঃ</label><select id="d_class" class="form-control"><option>১ম</option><option>২য়</option><option>৩য়</option></select></div>
+                    <div class="form-group"><label>তারিখঃ</label><input type="date" id="d_date" class="form-control" value="${new Date().toISOString().split('T')[0]}" required></div>
+                    <div class="form-group"><label>বিষয়ঃ</label><select id="d_subject" class="form-control"><option>বাংলা</option><option>ইংরেজি</option><option>গণিত</option><option>ধর্ম</option><option>sমন্বিত</option></select></div>
+                    <div class="form-group"><label>কাজঃ</label><textarea id="d_task" class="form-control" required></textarea></div>
+                    <button type="submit" class="btn-submit">সংরক্ষণ করুন</button>
+                </form>`;
+            }
+            else if(pageId === 'noticeEntry') {
+                let items = db.notices.map((n, i) => `<tr><td>${n.notice || n}</td><td><button class="action-btn btn-delete" onclick="deleteNotice('${n.notice || n}', ${i})">মুছুন</button></td></tr>`).join('');
+                html = `<h3>📢 নোটিস এন্ট্রি</h3>
+                <form onsubmit="saveNotice(event)">
+                    <div class="form-group"><label>নোটিস লিখুনঃ</label><input type="text" id="n_text" class="form-control" required></div>
+                    <button type="submit" class="btn-submit">প্রকাশ করুন</button>
+                </form>
+                <table class="data-table"><thead><tr><th>নোটিস</th><th>অ্যাকশন</th></tr></thead><tbody>${items}</tbody></table>`;
+            }
+            else if(pageId === 'noticeBoardPanel') {
+                let boardItems = db.noticeboard.map(n => `<div style="padding:10px; border-bottom:1px solid #eee;">📌 ${n.paragraph}</div>`).join('');
+                html = `<h3>📋 শিক্ষক নোটিস বোর্ড প্যানেল</h3>
+                <form onsubmit="saveNoticeBoard(event)">
+                    <div class="form-group"><label>নতুন অনুচ্ছেদ বা নোটিস লিখুনঃ</label><textarea id="nb_paragraph" class="form-control" rows="5" required></textarea></div>
+                    <div class="form-group"><label>অ্যাকশন টাইপঃ</label><select id="nb_mode" class="form-control"><option value="append">আগেরটির নিচে নতুন লেখাটি যুক্ত করুন</option><option value="overwrite">আগের সব নোটিস মুছে সম্পূর্ণ নতুন করে লিখুন</option></select></div>
+                    <button type="submit" class="btn-submit">নোটিস বোর্ডে প্রকাশ করুন</button>
+                </form>
+                <button onclick="clearNoticeBoardCloud()" class="btn-submit btn-delete" style="margin-top:10px; width:auto;">নোটিস বোর্ডের সকল তথ্য মুছুন</button>
+                <div class="card" style="margin-top:20px;"><h4>চলতি নোটিস সমূহঃ</h4><div>${boardItems || 'কোনো নোটিস নেই'}</div></div>`;
+            }
+            else if(pageId === 'smcEntry') {
+                let smcList = db.smc.map((s, i) => `<tr><td>${s.name}</td><td>${s.desig}</td><td>${s.phone}</td><td><button class="action-btn btn-delete" onclick="deleteSMC('${s.phone}', ${i})">মুছুন</button></td></tr>`).join('');
+                html = `<h3>🤝 এসএমসি (SMC) তথ্য এন্ট্রি</h3>
+                <form onsubmit="saveSMC(event)">
+                    <div class="form-group"><label>নামঃ</label><input type="text" id="smc_name" class="form-control" required></div>
+                    <div class="form-group"><label>পদবীঃ</label><input type="text" id="smc_desig" class="form-control" required></div>
+                    <div class="form-group"><label>মোবাইল নম্বরঃ</label><input type="text" id="smc_phone" class="form-control" required></div>
+                    <button type="submit" class="btn-submit">সংরক্ষণ করুন</button>
+                </form>
+                <h4 style="margin-top:20px;">কমিটি তালিকা</h4>
+                <table class="data-table"><thead><tr><th>নাম</th><th>পদবী</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead><tbody>${smcList || '<tr><td colspan="4">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+            }
+            else if(pageId === 'studentView') {
+                html = `<h3>🔍 শিক্ষার্থী তথ্য দেখি</h3>
+                <div class="card" style="background:#f7fafc;">
+                    <h4>i) একক তথ্য</h4>
+                    <select id="single_sid" class="form-control" onchange="showSingleStudent()"><option value="">বাছাই করুন</option>${db.students.map(s => `<option value="${s.id}-${s.cls}">${s.name} (${s.cls})</option>`).join('')}</select>
+                    <div id="singleBox" style="margin-top:10px;"></div>
+                </div>
+                <div class="card" style="background:#f7fafc;">
+                    <h4>ii) শ্রেণিভিত্তিক তথ্য</h4>
+                    <select id="class_sid" class="form-control" onchange="showClassStudents()"><option value="">শ্রেণি বাছাই করুন</option><option>শিশু</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select>
+                    <div id="classBox" style="margin-top:10px;"></div>
+                </div>`;
+            }
+            else if(pageId === 'viewTeachers') {
+                let list = db.teachers.map(t => `<tr><td>${t.name}</td><td>${t.desig}</td><td><a href="https://wa.me/${t.phone}" target="_blank" style="color:green; text-decoration:none; font-weight:bold;">🟢 হোয়াটসঅ্যাপ (${t.phone})</a></td></tr>`).join('');
+                html = `<h3>🤝 সম্মানিত শিক্ষকমন্ডলি</h3><table class="data-table"><thead><tr><th>নাম</th><th>পদবী</th><th>মোবাইল</th></tr></thead><tbody>${list || '<tr><td colspan="3">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+            }
+            else if(pageId === 'viewSMC') {
+                let smcList = db.smc.map(s => `<tr><td>${s.name}</td><td>${s.desig}</td><td><a href="https://wa.me/${s.phone}" target="_blank" style="color:green; text-decoration:none; font-weight:bold;">🟢 হোয়াটসঅ্যাপ (${s.phone})</a></td></tr>`).join('');
+                html = `<h3>📜 এসএমসি (SMC) কমিটি তথ্য</h3><table class="data-table"><thead><tr><th>নাম</th><th>পদবী</th><th>মোবাইল নম্বর</th></tr></thead><tbody>${smcList || '<tr><td colspan="3">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+            }
+            else if(pageId === 'viewRoutine') {
+                html = `<h3>📅 সাপ্তাহিক ক্লাস রুটিন দেখি</h3>
+                <div class="form-group">
+                    <label>শ্রেণি নির্বাচন করুনঃ</label>
+                    <select id="vr_class" class="form-control" onchange="getWeeklyRoutine()"><option value="">শ্রেণি বাছাই করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select>
+                </div>
+                <div id="vrBox" style="margin-top:15px;"></div>`;
+            }
+            else if(pageId === 'viewAttendance') {
+                html = `<h3>🎯 শিক্ষার্থীর মাসিক উপস্থিতি দেখি</h3>
+                <div class="form-group"><label>মাসঃ</label><select id="va_month" class="form-control"><option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option><option>মে</option><option>জুন</option><option>জুলাই</option><option>আগস্ট</option><option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option></select></div>
+                <div class="form-group"><label>শ্রেণিঃ</label><select id="va_class" class="form-control" onchange="updateFilteredStudents('va_class', 'va_id')"><option value="">শ্রেণি বাছাই করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="va_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                <button class="btn-submit" onclick="getAttendanceResult()">উপস্থিতি দেখুন</button>
+                <div id="vaBox" style="margin-top:15px;"></div>`;
+            }
+            else if(pageId === 'viewDiary') {
+                html = `<h3>📖 ডায়েরি দেখি</h3>
+                <div class="form-group"><label>শ্রেণিঃ</label><select id="vd_class" class="form-control"><option>১ম</option><option>২য়</option><option>৩য়</option></select></div>
+                <div class="form-group"><label>তারিখঃ</label><input type="date" id="vd_date" class="form-control" value="${new Date().toISOString().split('T')[0]}"></div>
+                <button class="btn-submit" onclick="getDiary()">খুঁজুন</button><div id="vdBox" style="margin-top:15px;"></div>`;
+            }
+            else if(pageId === 'viewClassTest') {
+                html = `<h3>✏️ ক্লাসটেস্ট ফলাফল</h3>
+                <div class="form-group"><label>শ্রেণিঃ</label><select id="vct_class" class="form-control" onchange="updateFilteredStudents('vct_class', 'vct_id')"><option value="">শ্রেণি বাছাই করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                <div class="form-group"><label>বিষয়ঃ</label><select id="vct_sub" class="form-control"><option>বাংলা</option><option>ইংরেজি</option><option>গণিত</option><option>ধর্ম</option><option>সমাজ</option><option>বিজ্ঞান</option><option>সমন্বিত</option></select></div>
+                <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="vct_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                <div class="form-group"><label>টেস্ট নংঃ</label><select id="vct_no" class="form-control"><option value="all">সকল</option>${Array.from({length:10},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div>
+                <button class="btn-submit" onclick="getClassTest()">ফলাফল দেখুন</button><div id="vctBox" style="margin-top:15px;"></div>`;
+            }
+            else if(pageId === 'viewExamResult') {
+                html = `<h3>📊 প্রান্তিক মূল্যায়ন ফলাফল</h3>
+                <div class="form-group"><label>প্রান্তিকঃ</label><select id="ve_term" class="form-control"><option>১ম প্রান্তিক</option><option>২য় প্রান্তিক</option><option>৩য় প্রান্তিক</option></select></div>
+                <div class="form-group"><label>শ্রেণিঃ</label><select id="ve_class" class="form-control" onchange="updateFilteredStudents('ve_class', 've_id')"><option value="">শ্রেণি বাছাই করুন</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+                <div class="form-group"><label>শ্রেণিভিত্তিক শিক্ষার্থীঃ</label><select id="ve_id" class="form-control"><option value="">প্রথমে শ্রেণি বাছাই করুন</option></select></div>
+                <button class="btn-submit" onclick="getExamResult()">ফলাফল জেনারেট করুন</button><div id="veBox" style="margin-top:15px;"></div>`;
+            }
+            else if(pageId === 'viewNoticeBoard') {
+                let listItems = db.noticeboard.map(n => `<div class="card" style="border-left:5px solid #e53e3e; background:#fffaf0;"><p style="font-size:1.1rem; white-space: pre-line;">${n.paragraph}</p></div>`).join('');
+                html = `<h3>📋 স্কুল নোটিস বোর্ড</h3><div style="margin-top:15px;">${listItems || '<p>বর্তমানে কোনো বিশেষ নোটিস নেই।</p>'}</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        async function saveTeacher(e) {
+            e.preventDefault();
+            let data = { name: document.getElementById('t_name').value, desig: document.getElementById('t_desig').value, phone: formatMobile(document.getElementById('t_phone').value) };
+            if(isEditing) {
+                await syncWithSheets('update', 'teachers', data, 'phone', editKey);
+                isEditing = false; editKey = ''; document.getElementById('t_btn').innerText = "সংরক্ষণ করুন";
+            } else {
+                if(db.teachers.some(t => t.phone === data.phone)) return alert("⚠️ এই মোবাইল নম্বরটি ইতিমধ্যে যুক্ত আছে!");
+                await syncWithSheets('insert', 'teachers', data);
+            }
+            e.target.reset(); await fetchLiveSheetData('teachers'); loadPage('teacherEntry');
+        }
+
+        function editTeacher(phone) {
+            let t = db.teachers.find(teacher => teacher.phone === phone);
+            if(t) {
+                document.getElementById('t_name').value = t.name; document.getElementById('t_desig').value = t.desig; document.getElementById('t_phone').value = t.phone;
+                document.getElementById('t_btn').innerText = "🔄 তথ্য সংশোধন করুন"; isEditing = true; editKey = phone;
+            }
+        }
+
+        async function deleteTeacher(phone, index) {
+            if(confirm("আপনি কি নিশ্চিতভাবে এই শিক্ষকের তথ্য মুছতে চান?")) {
+                await syncWithSheets('delete', 'teachers', {}, 'phone', phone);
+                await fetchLiveSheetData('teachers'); loadPage('teacherEntry');
+            }
+        }
+
+        async function saveStudent(e) {
+            e.preventDefault();
+            let data = {
+                cls: document.getElementById('s_class').value, id: document.getElementById('s_id').value.trim(), name: document.getElementById('s_name').value,
+                father: document.getElementById('s_father').value, mother: document.getElementById('s_mother').value, dob: document.getElementById('s_dob').value,
+                nid: document.getElementById('s_nid').value, phone: formatMobile(document.getElementById('s_phone').value), mfs_type: document.getElementById('s_mfs_type').value,
+                fnid: document.getElementById('s_fnid').value, f_dob: document.getElementById('s_f_dob').value, mnid: document.getElementById('s_mnid').value, m_dob: document.getElementById('s_m_dob').value,
+                village: document.getElementById('s_village').value // গ্রাম ডাটা সংযোজন
+            };
+            if(db.students.some(s => s.id === data.id && s.cls === data.cls)) return alert("⚠️ এই আইডি ইতিমধ্যে সংরক্ষিত আছে!");
+            await syncWithSheets('insert', 'students', data);
+            e.target.reset(); await fetchLiveSheetData('students');
+        }
+
+        async function editStudent(id, cls) {
+            let s = db.students.find(st => st.id == id && st.cls === cls);
+            if(s) {
+                loadPage('studentEntry');
+                setTimeout(() => {
+                    document.getElementById('s_class').value = s.cls; document.getElementById('s_id').value = s.id; document.getElementById('s_id').disabled = true;
+                    document.getElementById('s_name').value = s.name; document.getElementById('s_father').value = s.father; document.getElementById('s_mother').value = s.mother;
+                    document.getElementById('s_dob').value = s.dob; document.getElementById('s_nid').value = s.nid; document.getElementById('s_phone').value = s.phone;
+                    document.getElementById('s_mfs_type').value = s.mfs_type || ''; document.getElementById('s_fnid').value = s.fnid || '';
+                    document.getElementById('s_f_dob').value = s.f_dob || ''; document.getElementById('s_mnid').value = s.mnid || ''; document.getElementById('s_m_dob').value = s.m_dob || '';
+                    document.getElementById('s_village').value = s.village || ''; // গ্রাম এডিট ফিল্ড লোড
+                    
+                    document.querySelector('form').onsubmit = async function(e) {
+                        e.preventDefault();
+                        let updatedData = {
+                            cls: document.getElementById('s_class').value, id: s.id, name: document.getElementById('s_name').value,
+                            father: document.getElementById('s_father').value, mother: document.getElementById('s_mother').value, dob: document.getElementById('s_dob').value,
+                            nid: document.getElementById('s_nid').value, phone: formatMobile(document.getElementById('s_phone').value), mfs_type: document.getElementById('s_mfs_type').value,
+                            fnid: document.getElementById('s_fnid').value, f_dob: document.getElementById('s_f_dob').value, mnid: document.getElementById('s_mnid').value, m_dob: document.getElementById('s_m_dob').value,
+                            village: document.getElementById('s_village').value // গ্রাম এডিট ডাটা আপডেট
+                        };
+                        await syncWithSheets('update', 'students', updatedData, 'id', s.id);
+                        alert("✅ শিক্ষার্থীর তথ্য সফলভাবে সংশোধন করা হয়েছে।");
+                        await fetchLiveSheetData('students'); loadPage('studentView');
+                    };
+                }, 200);
+            }
+        }
+
+        async function deleteStudent(id, cls) {
+            if(confirm("আপনি কি নিশ্চিতভাবে এই শিক্ষার্থীর সমস্ত তথ্য ও ফলাফল মুছতে চান?")) {
+                document.getElementById('singleBox').innerHTML = "";
+                await syncWithSheets('delete', 'students', {}, 'id', id);
+                await syncWithSheets('delete', 'classtests', {}, 'id', id);
+                await syncWithSheets('delete', 'exams', {}, 'id', id);
+                await refreshAllData(); if(document.getElementById('class_sid')) showClassStudents();
+                alert("✅ শিক্ষার্থীর সমস্ত তথ্য ক্লাউড থেকে মুছে ফেলা হয়েছে।");
+            }
+        }
+
+        async function saveRoutine(e) {
+            e.preventDefault();
+            let data = {
+                day: document.getElementById('r_day').value, cls: document.getElementById('r_class').value,
+                sub: document.getElementById('r_sub').value.trim(), teacher: document.getElementById('r_teacher').value.trim()
+            };
+            await syncWithSheets('insert', 'routines', data);
+            await fetchLiveSheetData('routines'); loadPage('routineEntry');
+        }
+
+        async function deleteRoutine(day, cls, sub, index) {
+            if(confirm("রুটিনটি কি মুছতে চান?")) {
+                await syncWithSheets('delete', 'routines', {}, 'sub', sub, 'day', day);
+                await fetchLiveSheetData('routines'); loadPage('routineEntry');
+            }
+        }
+
+        function getWeeklyRoutine() {
+            let cls = document.getElementById('vr_class').value;
+            let box = document.getElementById('vrBox'); if(!cls) { box.innerHTML = ""; return; }
+            let days = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার"];
+            let rows = days.map(day => {
+                let items = (db.routines || []).filter(r => r.cls === cls && r.day === day);
+                let details = items.map(i => `<span style="background:#e0f2fe; padding:4px 8px; border-radius:4px; font-size:0.9rem; display:inline-block; margin:2px;">📘 ${i.sub} (${i.teacher})</span>`).join(' ');
+                return `<tr><td><b>${day}</b></td><td>${details || '<span style="color:#aaa;">কোনো ক্লাস নেই</span>'}</td></tr>`;
+            }).join('');
+            box.innerHTML = `<table class="data-table"><thead><tr><th style="width:120px;">বার</th><th>আজকের বিষয় ও শিক্ষক</th></tr></thead><tbody>${rows}</tbody></table>`;
+        }
+
+        async function saveAttendance(e) {
+            e.preventDefault();
+            let data = {
+                month: document.getElementById('att_month').value, total_days: document.getElementById('att_total_days').value,
+                cls: document.getElementById('att_class').value, id: document.getElementById('att_student_id').value, present: document.getElementById('att_present').value
+            };
+            if(!data.id) return alert("⚠️ অনুগ্রহ করে শিক্ষার্থী সিলেক্ট করুন!");
+            if(parseInt(data.present) > parseInt(data.total_days)) return alert("⚠️ উপস্থিতি মোট কার্যদিবসের চেয়ে বেশি হতে পারে না!");
+            
+            if((db.attendances || []).some(a => a.month === data.month && a.cls === data.cls && a.id == data.id)) {
+                if(!confirm("⚠️ এই মাসের ডাটা আগে থেকেই আছে। আপডেট করতে চান?")) return;
+                await syncWithSheets('update', 'attendances', data, 'id', data.id, 'month', data.month);
+            } else {
+                await syncWithSheets('insert', 'attendances', data);
+            }
+            document.getElementById('att_present').value = ''; await fetchLiveSheetData('attendances');
+            showToast('✅ উপস্থিতি সংরক্ষিত ও ক্লাউডে সিঙ্ক হয়েছে।');
+        }
+
+        function getAttendanceResult() {
+            let month = document.getElementById('va_month').value;
+            let cls = document.getElementById('va_class').value;
+            let id = document.getElementById('va_id').value;
+            let box = document.getElementById('vaBox');
+            
+            let s = db.students.find(st => st.id == id && st.cls === cls);
+            let att = (db.attendances || []).find(a => a.month === month && a.id == id && a.cls === cls);
+            
+            if(!s) { box.innerHTML = "<p style='color:red;'>শিক্ষার্থী পাওয়া যায়নি।</p>"; return; }
+            if(!att) { box.innerHTML = "<p style='color:red;'>এই মাসের কোনো উপস্থিতি ডাটা পাওয়া যায়নি।</p>"; return; }
+            
+            let total = parseInt(att.total_days);
+            let present = parseInt(att.present);
+            let percent = total > 0 ? Math.round((present / total) * 100) : 0;
+            let barColorClass = percent >= 80 ? 'bg-green' : 'bg-red';
+            
+            box.innerHTML = `<div style="border:1px solid #10b981; padding:15px; background:white; border-radius:8px;">
+                <h4>🎯 শিক্ষার্থীর উপস্থিতি রিপোর্ট (${month})</h4>
+                <p><b>শিক্ষার্থী:</b> ${s.name} | <b>শ্রেণি:</b> ${s.cls} | <b>ID:</b> ${s.id}</p>
+                <p><b>মোট কার্যদিবস:</b> ${total} দিন | <b>মোট উপস্থিতি:</b> ${present} দিন</p>
+                <p><b>উপস্থিতির হার:</b> <span style="font-size:1.25rem; font-weight:bold; color:${percent>=80?'#10b981':'#ef4444'}">${percent}%</span></p>
+                <div class="progress-container"><div class="progress-bar ${barColorClass}" style="width: ${percent}%">${percent}%</div></div>
+            </div>`;
+        }
+
+        async function saveSMC(e) {
+            e.preventDefault();
+            let data = { name: document.getElementById('smc_name').value, desig: document.getElementById('smc_desig').value, phone: formatMobile(document.getElementById('smc_phone').value) };
+            if(db.smc.some(s => s.phone === data.phone)) return alert("⚠️ এই মোবাইল নম্বর ইতিমধ্যে যুক্ত আছে!");
+            await syncWithSheets('insert', 'smc', data); e.target.reset(); await fetchLiveSheetData('smc'); loadPage('smcEntry');
+        }
+
+        async function deleteSMC(phone, index) {
+            if(confirm("কমিটির তথ্য মুছতে চান?")) {
+                await syncWithSheets('delete', 'smc', {}, 'phone', phone);
+                await fetchLiveSheetData('smc'); loadPage('smcEntry');
+            }
+        }
+
+        async function saveClassTest(e) {
+            e.preventDefault();
+            let data = { cls: document.getElementById('ct_class').value, sub: document.getElementById('ct_subject').value, no: document.getElementById('ct_no').value, id: document.getElementById('ct_student_id').value, mark: document.getElementById('ct_mark').value };
+            if(!data.id) return alert("⚠️ শিক্ষার্থী সিলেক্ট করুন!");
+            await syncWithSheets('insert', 'classtests', data); document.getElementById('ct_mark').value = ''; await fetchLiveSheetData('classtests');
+        }
+
+        async function saveExam(e) {
+            e.preventDefault();
+            let data = { term: document.getElementById('ex_term').value, cls: document.getElementById('ex_class').value, id: document.getElementById('ex_student_id').value, sub: document.getElementById('ex_subject').value, mark: document.getElementById('ex_mark').value };
+            if(!data.id) return alert("⚠️ শিক্ষার্থী সিলেক্ট করুন!");
+            if(db.exams.some(ex => ex.term === data.term && ex.cls === data.cls && ex.id === data.id && ex.sub === data.sub)) return alert("⚠️ এই নম্বর ইতিমধ্যে এন্ট্রি আছে!");
+            await syncWithSheets('insert', 'exams', data); document.getElementById('ex_mark').value = ''; await fetchLiveSheetData('exams');
+        }
+
+        async function saveDiary(e) {
+            e.preventDefault();
+            let rawDate = document.getElementById('d_date').value;
+            let data = { cls: document.getElementById('d_class').value, date: rawDate, sub: document.getElementById('d_subject').value, task: document.getElementById('d_task').value };
+            await syncWithSheets('insert', 'diary', { ...data, date: "'" + rawDate });
+            document.getElementById('d_task').value = ''; await fetchLiveSheetData('diary');
+        }
+
+        async function saveNotice(e) {
+            e.preventDefault(); await syncWithSheets('insert', 'notices', { notice: document.getElementById('n_text').value });
+            await fetchLiveSheetData('notices'); loadPage('noticeEntry');
+        }
+
+        async function deleteNotice(text, index) {
+            await syncWithSheets('delete', 'notices', {}, 'notice', text); await fetchLiveSheetData('notices'); loadPage('noticeEntry');
+        }
+
+        async function saveNoticeBoard(e) {
+            e.preventDefault();
+            let data = { paragraph: document.getElementById('nb_paragraph').value };
+            if(document.getElementById('nb_mode').value === "overwrite") {
+                await syncWithSheets('clearNotice', 'noticeboard');
+            }
+            await syncWithSheets('insert', 'noticeboard', data);
+            document.getElementById('nb_paragraph').value = ''; await fetchLiveSheetData('noticeboard'); loadPage('noticeBoardPanel');
+        }
+
+        async function clearNoticeBoardCloud() {
+            if(confirm("সব ডাটা মুছবেন?")) { await syncWithSheets('clearNotice', 'noticeboard'); await fetchLiveSheetData('noticeboard'); loadPage('noticeBoardPanel'); }
+        }
+
+        function showSingleStudent() {
+    let val = document.getElementById('single_sid').value; 
+    if(!val) return;
+    
+    let parts = val.split('-');
+    let id = parts[0];
+    let cls = parts.slice(1).join('-'); 
+    
+    let s = db.students.find(st => st.id == id && st.cls === cls);
+    let box = document.getElementById('singleBox'); 
+    if(!s) { box.innerHTML = "<p style='color:red;'>তথ্য পাওয়া যায়নি।</p>"; return; }
+    
+    let wpMsg = encodeURIComponent(`${s.name}, তুমি আজ স্কুলে অনুপস্থিত ছিলে। কোনো সমস্যা কি?`);
+    
+    box.innerHTML = `<div style="padding:15px; border-left:5px solid #3182ce; background:white; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+        <h4 style="margin-top:0; color:#2b6cb0; border-bottom:1px solid #eee; padding-bottom:5px;">শিক্ষার্থীর বিস্তারিত তথ্য</h4>
+        
+        <p><b>নাম:</b> ${s.name} | <b>শ্রেণি:</b> ${s.cls} | <b>ID:</b> ${s.id}</p>
+        <p><b>জন্মতারিখ:</b> ${s.dob} | <b>বয়স:</b> ${calculateAge(s.dob)} | <b>জন্মনিবন্ধন নং:</b> ${s.nid || 'N/A'}</p>
+        
+        <div style="background:#f7fafc; padding:8px; border-radius:5px; margin:5px 0;">
+            <p style="margin:5px 0;"><b>পিতা:</b> ${s.father}</p>
+            <p style="margin:5px 0;"><b>পিতার এনআইডি:</b> ${s.fnid || 'N/A'} | <b>জন্মতারিখ:</b> ${s.f_dob || 'N/A'}</p>
+        </div>
+        
+        <div style="background:#f7fafc; padding:8px; border-radius:5px; margin:5px 0;">
+            <p style="margin:5px 0;"><b>মাতা:</b> ${s.mother}</p>
+            <p style="margin:5px 0;"><b>মাতার এনআইডি:</b> ${s.mnid || 'N/A'} | <b>জন্মতারিখ:</b> ${s.m_dob || 'N/A'}</p>
+        </div>
+        
+        <p><b>মোবাইল:</b> ${s.phone} (${s.mfs_type || 'N/A'}) 
+           <a href="https://wa.me/${s.phone}?text=${wpMsg}" target="_blank" style="color:#25d366; font-weight:bold; text-decoration:none;">🟢 মেসেজ পাঠান</a>
+        </p>
+        <p><b>গ্রাম:</b> ${s.village || 'তথ্য নেই'}</p>
+        
+        <div style="margin-top:15px; border-top:1px solid #eee; padding-top:10px;">
+            <button class="action-btn btn-edit" onclick="editStudent('${s.id}','${s.cls}')">✏️ সংশোধন</button> 
+            <button class="action-btn btn-delete" onclick="deleteStudent('${s.id}','${s.cls}')">❌ মুছুন</button>
+        </div>
+    </div>`;
+              }
+
+        function showClassStudents() {
+    let cls = document.getElementById('class_sid').value; 
+    let list = db.students.filter(st => st.cls === cls);
+    
+    let rows = list.map(s => {
+        // হোয়াটসঅ্যাপ অনুপস্থিতির মেসেজ লিঙ্ক
+        let msg = encodeURIComponent(`আসসালামু আলাইকুম।${s.name}, আজ স্কুলে আসনি কেন?`);
+        let wpLink = `https://wa.me/${s.phone}?text=${msg}`;
+        
+        return `<tr>
+            <td>${s.name}</td>
+            <td>${s.id}</td>
+            <td>${s.father}</td>
+            <td>${s.phone}<br><a href="${wpLink}" target="_blank" style="color:#25d366; font-weight:bold; font-size:0.8rem;">🟢 অনুপস্থিতি বার্তা</a></td>
+            <td>${s.dob}<br><small>(${calculateAge(s.dob)})</small></td>
+            <td>
+                <button class="action-btn btn-edit" onclick="editStudent('${s.id}','${s.cls}')">সংশোধন</button>
+                <button class="action-btn btn-delete" onclick="deleteStudent('${s.id}','${s.cls}')">মুছুন</button>
+            </td>
+        </tr>`;
+    }).join('');
+    
+    document.getElementById('classBox').innerHTML = `<table class="data-table"><thead><tr><th>নাম</th><th>ID</th><th>পিতা</th><th>মোবাইল</th><th>জন্ম তারিখ</th><th>অ্যাকশন</th></tr></thead><tbody>${rows || '<tr><td colspan="6">কোনো ডাটা নেই</td></tr>'}</tbody></table>`;
+      }
+
+        function getDiary() {
+            let cls = document.getElementById('vd_class').value; let date = document.getElementById('vd_date').value;
+            let list = db.diary.filter(d => d.cls === cls && d.date === date);
+            let res = list.map(l => `<p>📘 <b>${l.sub}:</b> ${l.task}</p>`).join('');
+            document.getElementById('vdBox').innerHTML = res || "<p style='color:red;'>কোনো ডায়েরি পাওয়া যায়নি।</p>";
+        }
+
+        function getClassTest() {
+            let cls = document.getElementById('vct_class').value; let id = document.getElementById('vct_id').value;
+            let sub = document.getElementById('vct_sub').value; let no = document.getElementById('vct_no').value;
+            let list = db.classtests.filter(c => c.cls === cls && c.id == id && c.sub === sub && (no === 'all' || c.no == no));
+            let rows = list.map(l => `<tr><td>টেস্ট নং- ${l.no}</td><td>${l.mark}</td></tr>`).join('');
+            document.getElementById('vctBox').innerHTML = `<table class="data-table"><thead><tr><th>পরীক্ষা</th><th>প্রাপ্ত নম্বর</th></tr></thead><tbody>${rows || '<tr><td colspan="2">কোনো ফলাফল নেই</td></tr>'}</tbody></table>`;
+        }
+
+        function getExamResult() {
+            let term = document.getElementById('ve_term').value;
+            let cls = document.getElementById('ve_class').value;
+            let id = document.getElementById('ve_id').value;
+            
+            let s = db.students.find(st => st.id == id && st.cls === cls);
+            let list = db.exams.filter(e => e.term === term && e.id == id && e.cls === cls);
+            
+            if(!s || list.length === 0) { document.getElementById('veBox').innerHTML = "<p style='color:red;'>কোনো ফলাফল পাওয়া যায়নি।</p>"; return; }
+            
+            let total = 0; let count = list.length;
+            let rows = list.map(l => { total += parseFloat(l.mark); let gradeObj = getGrade(l.mark); return `<tr><td>${l.sub}</td><td>${l.mark} <span style="color:${gradeObj.c}; font-weight:bold;">(${gradeObj.g})</span></td></tr>`; }).join('');
+            let average = count > 0 ? (total / count) : 0; let finalGradeObj = getGrade(average);
+
+            let classStudents = db.students.filter(st => st.cls === cls);
+            let studentScores = [];
+
+            classStudents.forEach(st => {
+                let stExams = db.exams.filter(e => e.term === term && e.id == st.id && e.cls === cls);
+                if(stExams.length > 0) {
+                    let stTotal = stExams.reduce((sum, e) => sum + parseFloat(e.mark), 0);
+                    studentScores.push({ id: st.id, totalMark: stTotal });
+                }
+            });
+
+            studentScores.sort((a, b) => b.totalMark - a.totalMark);
+            let meritPosition = studentScores.findIndex(item => item.id == id) + 1;
+            let meritText = "";
+
+            if (meritPosition > 0) {
+                if (term === "৩য় প্রান্তিক") {
+                    meritText = `<b>চূড়ান্ত রোল:</b> <span style="color:#dc2626; font-size:1.25rem;">${meritPosition}</span>`;
+                } else {
+                    meritText = `<b>শ্রেণিভিত্তিক মেধাক্রম:</b> <span style="color:#2563eb; font-size:1.1rem;">${meritPosition} তম</span>`;
+                }
+            } else { meritText = `<b>মেধাক্রম:</b> হিসাব করা যায়নি`; }
+            
+            document.getElementById('veBox').innerHTML = `<div style="border:1px solid #2b6cb0; padding:15px; background:white; border-radius:8px;">
+                <h4>📋 ${term} - মূল্যায়ন পত্র</h4>
+                <p><b>শিক্ষার্থী:</b> ${s.name} | <b>শ্রেণি:</b> ${s.cls} | <b>ID:</b> ${s.id}</p>
+                <table class="data-table"><thead><tr><th>বিষয়</th><th>প্রাপ্ত নম্বর ও গ্রেড</th></tr></thead><tbody>${rows}</tbody></table>
+                <div style="margin-top:15px; padding-top:10px; border-top:2px dashed #e2e8f0;">
+                    <p><b>মোট নম্বর:</b> ${total}</p>
+                    <p><b>চূড়ান্ত গ্রেড:</b> <span style="color:${finalGradeObj.c}; font-weight:bold;">${finalGradeObj.g}</span></p>
+                    <p style="margin-top:8px; border-top:1px solid #edf2f7; padding-top:8px;">${meritText}</p>
+                </div>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
